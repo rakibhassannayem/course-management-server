@@ -49,6 +49,15 @@ async function run() {
       res.send(result);
     });
 
+    app.delete("/courses/:id", async (req, res) => {
+      const { id } = req.params;
+      const objectId = new ObjectId(id);
+      const query = { _id: objectId };
+
+      const result = await coursesCollection.deleteOne(query);
+      res.send(result);
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
